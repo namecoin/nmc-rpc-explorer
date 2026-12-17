@@ -1,3 +1,12 @@
+##### nmc-3.6.71
+###### 2026-12-17
+
+**Show name operations on block detail pages.** Both /block-height/<height>
+and /block/<hash> now decorate their transaction lists with the same inline
+operation badges, linked names, and expanded decoded-value panels already
+used by the address and mempool pages. The verbose block transactions already
+contain these operations, so rendering adds no RPC requests.
+
 ##### nmc-3.6.70
 ###### 2026-12-02
 

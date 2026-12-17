@@ -278,6 +278,23 @@ function collectNameOps(transactions) {
 	return ops;
 }
 
+// Group and decorate the name operations carried by verbose transactions.
+// The row shape is shared by the inline badges and expanded panels in txList.
+function collectNameOpsByTxid(transactions) {
+	const nameOpsByTxid = {};
+
+	for (const op of collectNameOps(transactions)) {
+		const row = Object.assign({}, op, {
+			namespace: op.name ? splitNamespace(op.name) : null,
+			valueRender: renderNameValue(op.value, op.value_encoding),
+		});
+		if (!nameOpsByTxid[op.txid]) nameOpsByTxid[op.txid] = [];
+		nameOpsByTxid[op.txid].push(row);
+	}
+
+	return nameOpsByTxid;
+}
+
 // Best-effort pretty rendering for a value, returns
 //   { kind: "json"|"text"|"hex"|"empty", display: string, parsed?: any }
 //
@@ -2796,6 +2813,7 @@ module.exports = {
 	nameScan,
 	namePending,
 	collectNameOps,
+	collectNameOpsByTxid,
 	renderNameValue,
 	splitNamespace,
 	classifyNameTx,

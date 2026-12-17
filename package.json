@@ -1,6 +1,6 @@
 {
 	"name": "nmc-rpc-explorer",
-	"version": "3.6.70",
+	"version": "3.6.71",
 	"description": "Open-source, self-hosted Namecoin/Bitcoin explorer (fork of btc-rpc-explorer)",
 	"private": false,
 	"bin": "bin/cli.js",

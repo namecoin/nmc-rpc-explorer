@@ -1148,6 +1148,10 @@ router.get("/block-height/:blockHeight", asyncHandler(async (req, res, next) => 
 
 		await utils.awaitPromises(promises);
 
+		// Verbose block transactions already carry name operations on their
+		// outputs. Reuse the shared txList decoration without another RPC call.
+		res.locals.nameOpsByTxid = nameApi.collectNameOpsByTxid(res.locals.result.transactions);
+
 
 		// Guard: getBlockByHashWithTransactions can fail (e.g. an inner getrawtransaction
 		// rejected and awaitPromises swallowed the rejection above). Without this guard
@@ -1257,6 +1261,9 @@ router.get("/block/:blockHash", asyncHandler(async (req, res, next) => {
 		}, perfResults));
 
 		await utils.awaitPromises(promises);
+
+		// Keep hash and height block URLs consistent with the other tx lists.
+		res.locals.nameOpsByTxid = nameApi.collectNameOpsByTxid(res.locals.result.transactions);
 
 
 		// Mirror of the guard in /block-height/:blockHeight: if getBlockByHashWithTransactions
